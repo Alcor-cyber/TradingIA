@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TradingIA — portefeuille fictif</title>
+  <meta name="description" content="Suivi d'un portefeuille boursier fictif (simulation, aucun ordre réel).">
+  <meta name="theme-color" content="#0b0f17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TradingIA">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icons/icon-192.png" alt="" width="28" height="28"><span>TradingIA</span><span class="sim-badge">SIMULATION</span></div>
+    <div class="pills"><span class="pill" id="market-pill"></span><span class="pill" id="live-pill"></span></div>
+  </header>
+  <main id="view" aria-live="polite"></main>
+  <nav class="tabs" aria-label="Navigation">
+    <a href="#/" data-view="portfolio"><span>📈</span>Portefeuille</a>
+    <a href="#/journal" data-view="journal"><span>🧾</span>Journal</a>
+    <a href="#/reports" data-view="reports"><span>📊</span>Bilans</a>
+    <a href="#/settings" data-view="settings"><span>⚙️</span>Réglages</a>
+  </nav>
+  <div id="modal" class="modal" hidden></div>
+  <div id="toasts" class="toasts" aria-live="assertive"></div>
+  <noscript>JavaScript est nécessaire.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Cloudflare Worker TradingIA (offre gratuite) — sert l'appli + surveille les cours + envoie les notifications.
+# Les clés (Finnhub, VAPID) sont des SECRETS : `npx wrangler secret put ...` — jamais dans ce fichier.
+name = "tradingia"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+[assets]
+directory = "../app"
+binding = "ASSETS"
+
+# Surveillance chaque minute (le code ignore les places fermées) + bilan le lundi 07:00 UTC (08:00 à Paris l'hiver).
+[triggers]
+crons = ["* * * * *", "0 7 * * 1"]
+
+[vars]
+WEEKLY_CRON = "0 7 * * 1"
+# Facultatif : adresse de contact VAPID (ex. "mailto:vous@exemple.fr"). Par défaut : l'URL de l'appli.
+# VAPID_SUBJECT = "mailto:vous@exemple.fr"
+
+# Remplacez l'id par celui affiché par : npx wrangler kv namespace create TRADINGIA
+[[kv_namespaces]]
+binding = "KV"
+id = "REMPLACEZ_PAR_VOTRE_ID_KV"

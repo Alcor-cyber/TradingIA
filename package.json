@@ -1,0 +1,18 @@
+{
+  "name": "tradingia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Suivi de portefeuille boursier FICTIF (simulation) — PWA + Cloudflare Worker",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/unit/*.test.js",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "serve": "node tests/e2e/static-server.mjs",
+    "vapid": "node worker/scripts/gen-vapid.mjs",
+    "deploy": "cd worker && npx wrangler deploy",
+    "dev": "cd worker && npx wrangler dev"
+  },
+  "devDependencies": {
+    "http_ece": "^1.2.0"
+  }
+}
