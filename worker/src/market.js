@@ -29,8 +29,13 @@ export async function yahooChart(symbol, range = '1mo', interval = '1d') {
     if (closes[i] == null) continue;
     series.push({ d: new Date((ts[i] + (m.gmtoffset || 0)) * 1000).toISOString().slice(0, 10), c: closes[i] });
   }
+  // Clôture de la veille : la dernière clôture d'une séance antérieure à celle du dernier cours
+  // (chartPreviousClose est la clôture AVANT la période demandée, pas celle de la veille).
+  const lastDay = m.regularMarketTime ? new Date((m.regularMarketTime + (m.gmtoffset || 0)) * 1000).toISOString().slice(0, 10) : null;
+  const before = lastDay ? series.filter((x) => x.d < lastDay) : series.slice(0, -1);
+  const prevClose = m.previousClose ?? (before.length ? before[before.length - 1].c : m.chartPreviousClose);
   return {
-    quote: { symbol, price: m.regularMarketPrice, prevClose: m.previousClose ?? m.chartPreviousClose, currency: m.currency, t: (m.regularMarketTime || 0) * 1000, source: 'yahoo' },
+    quote: { symbol, price: m.regularMarketPrice, prevClose, currency: m.currency, t: (m.regularMarketTime || 0) * 1000, source: 'yahoo' },
     series,
   };
 }
